@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /citadel/
+Disallow: /citadel/lab-notes.html
+Disallow: /admin/
+
+# garage journal got swept last cycle.
+# w-w-was there another door into the intranet? like a diagnostics thing?

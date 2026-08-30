@@ -1,0 +1,18 @@
+===/opt/citadel/vault/README===
+  6e  6f  74  68  69  6e  67  20  74  6f  20  73  65  65  20  68
+   n   o   t   h   i   n   g       t   o       s   e   e       h
+  65  72  65  2c  20  4d  6f  72  74  79  2e
+   e   r   e   ,       M   o   r   t   y   .
+===/opt/citadel/vault/flag.txt===
+  41  53  49  53  7b  64  6f  5f  79  6f  75  5f  74  68  69  6e
+   A   S   I   S   {   d   o   _   y   o   u   _   t   h   i   n
+  6b  5f  72  69  63  6b  5f  73  61  6e  63  68  65  7a  5f  69
+   k   _   r   i   c   k   _   s   a   n   c   h   e   z   _   i
+  73  5f  73  74  75  70  69  64  3f  7d
+   s   _   s   t   u   p   i   d   ?   }
+===/opt/citadel/vault/pf_c425e8319ec1.asc===
+  41  53  49  53  7b  74  30  4d  63  41  54  5f  77  61  73
+   A   S   I   S   {   t   0   M   c   A   T   _   w   a   s
+===/opt/citadel/gate/launch_41835cd5c72e.conf===
+  5f  54  68  33  5f  4b  45  59  7d
+   _   T   h   3   _   K   E   Y   }

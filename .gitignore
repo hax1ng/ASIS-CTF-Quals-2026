@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Build / compiled artifacts
+*.o
+*.obj
+*.class
+*.exe
+
+# Scratch / working data (kept out of writeups)
+*.log
+*.tmp
+*.out
+core
+core.*
+
+# Secrets — never commit
+*.ovpn
+.env
+id_rsa
+id_rsa.*
+cookies.txt
+*.session

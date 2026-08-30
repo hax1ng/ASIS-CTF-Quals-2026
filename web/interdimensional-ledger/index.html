@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rick's Interdimensional Ledger</title>
+<style>
+  :root {
+    --portal-green: #97ce4c;
+    --portal-green-bright: #b6f26a;
+    --portal-green-dim: #6ea637;
+    --space-void: #0a0518;
+    --space-deep: #130a2a;
+    --space-purple: #241143;
+    --space-purple-2: #3a1d63;
+    --space-card: #1a0e33;
+    --line: rgba(151, 206, 76, 0.22);
+    --line-bright: rgba(151, 206, 76, 0.5);
+    --ink: #f1eefc;
+    --ink-dim: #c9c2e8;
+    --ink-muted: #8f88ad;
+    --danger: #ff6b6b;
+    --font-sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.4 var(--font-sans);
+    color: var(--ink);
+    background:
+      radial-gradient(1000px 700px at 10% -10%, rgba(151, 206, 76, 0.12), transparent 60%),
+      radial-gradient(800px 600px at 110% 0%, rgba(227, 89, 168, 0.08), transparent 55%),
+      linear-gradient(180deg, var(--space-void) 0%, var(--space-deep) 45%, var(--space-purple) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 5, 24, 0.65);
+    backdrop-filter: blur(8px);
+  }
+  header .portal-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background:
+      radial-gradient(circle at 50% 50%, #fff 0%, var(--portal-green-bright) 6%, transparent 7%),
+      conic-gradient(from 0deg, var(--portal-green), var(--space-purple-2), var(--portal-green));
+    box-shadow: 0 0 14px rgba(151, 206, 76, 0.6);
+    animation: portal-spin 6s linear infinite;
+  }
+  @keyframes portal-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  header h1 { font-size: 17px; margin: 0; font-weight: 800; letter-spacing: .2px; }
+  header .tag { color: var(--ink-muted); font-size: 12px; }
+
+  .explainer {
+    padding: 10px 22px;
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    background: rgba(151, 206, 76, 0.06);
+    border-bottom: 1px solid var(--line);
+  }
+  .explainer code {
+    font-family: var(--font-mono);
+    background: rgba(151, 206, 76, 0.15);
+    color: var(--portal-green-bright);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(19, 10, 42, 0.6);
+  }
+  .bar .cellref {
+    width: 56px;
+    text-align: center;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    color: var(--portal-green-bright);
+    border: 1px solid var(--line-bright);
+    border-radius: 6px;
+    padding: 6px 0;
+    background: rgba(151, 206, 76, 0.08);
+  }
+  .bar input {
+    flex: 1;
+    font: 13px/1.4 var(--font-mono);
+    color: var(--ink);
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(5, 2, 14, 0.6);
+  }
+  .bar input::placeholder { color: var(--ink-muted); }
+  .bar input:focus {
+    outline: none;
+    border-color: var(--portal-green);
+    box-shadow: 0 0 0 3px rgba(151, 206, 76, 0.18);
+  }
+
+  .wrap { padding: 22px; overflow: auto; }
+
+  table {
+    border-collapse: collapse;
+    background: rgba(26, 14, 51, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+  th, td {
+    border: 1px solid var(--line);
+    min-width: 120px;
+    height: 32px;
+    padding: 0;
+  }
+  th {
+    background: rgba(151, 206, 76, 0.08);
+    color: var(--portal-green-bright);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .3px;
+  }
+  th.corner, td.rownum {
+    min-width: 40px;
+    width: 40px;
+    text-align: center;
+    background: rgba(151, 206, 76, 0.08);
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  td.cell {
+    padding: 5px 9px;
+    cursor: cell;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 220px;
+    font-family: var(--font-mono);
+    color: var(--ink);
+  }
+  td.cell:hover { background: rgba(151, 206, 76, 0.06); }
+  td.cell.active {
+    outline: 2px solid var(--portal-green);
+    outline-offset: -2px;
+    background: rgba(151, 206, 76, 0.1);
+  }
+  td.cell.err { color: var(--danger); }
+
+  footer {
+    padding: 12px 22px;
+    color: var(--ink-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+  }
+  footer .fine-print { margin-top: 4px; font-size: 11px; color: rgba(143, 136, 173, 0.7); }
+</style>
+</head>
+<body>
+<header>
+  <div class="portal-mark"></div>
+  <h1>Rick's Interdimensional Ledger</h1>
+  <span class="tag">🧪 shared server-side sheets · portal fluid accounting across dimensions</span>
+</header>
+<div class="explainer">
+  Type <code>=</code> to start a formula — the ledger computes across dimensions and syncs the result back to every workspace. Try <code>=1+1</code> in a cell.
+</div>
+<div class="bar">
+  <div class="cellref" id="ref">A1</div>
+  <input id="fx" placeholder="=1 or =cells or plain text" autocomplete="off" spellcheck="false">
+</div>
+<div class="wrap">
+  <table id="grid"></table>
+</div>
+<footer>
+  The ledger recalculates on the server. Values sync across the workspace.
+  <div class="fine-print">Unofficial Rick and Morty fan-themed demo. Not affiliated with or endorsed by the show's creators.</div>
+</footer>
+<script>
+const COLS = ['A','B','C','D','E'];
+const ROWS = 8;
+let cells = {};
+let out = {};
+let active = 'A1';
+
+const grid = document.getElementById('grid');
+const fx = document.getElementById('fx');
+const ref = document.getElementById('ref');
+
+function build() {
+  let h = '<tr><th class="corner"></th>' + COLS.map(c => `<th>${c}</th>`).join('') + '</tr>';
+  for (let r = 1; r <= ROWS; r++) {
+    h += `<tr><td class="rownum">${r}</td>`;
+    for (const c of COLS) {
+      const id = c + r;
+      h += `<td class="cell" data-id="${id}" id="td-${id}"></td>`;
+    }
+    h += '</tr>';
+  }
+  grid.innerHTML = h;
+  grid.querySelectorAll('td.cell').forEach(td => td.addEventListener('click', () => select(td.dataset.id)));
+}
+
+function paint() {
+  for (const c of COLS) for (let r = 1; r <= ROWS; r++) {
+    const id = c + r;
+    const td = document.getElementById('td-' + id);
+    if (!td) continue;
+    const v = out[id] != null ? out[id] : (cells[id] && cells[id][0] !== '=' ? cells[id] : '');
+    td.textContent = v;
+    td.classList.toggle('err', v === '#ERR');
+    td.classList.toggle('active', id === active);
+  }
+  ref.textContent = active;
+  fx.value = cells[active] || '';
+}
+
+function select(id) {
+  active = id;
+  paint();
+  fx.focus();
+}
+
+async function load() {
+  const j = await (await fetch('/api/sheet')).json();
+  cells = j.cells || {};
+  out = j.out || {};
+  paint();
+}
+
+async function save() {
+  // TODO: Remind me to protect the 'secret' var properly 
+  const j = await (await fetch('/api/sheet', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cells })
+  })).json();
+  out = j.out || {};
+  paint();
+}
+
+fx.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const v = fx.value;
+    if (v === '') delete cells[active]; else cells[active] = v;
+    save();
+    const c = active[0], r = +active.slice(1);
+    if (r < ROWS) select(c + (r + 1));
+  }
+});
+fx.addEventListener('blur', () => {
+  const v = fx.value;
+  if (v === '') delete cells[active]; else cells[active] = v;
+  save();
+});
+
+build();
+select('A1');
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+HTTP/1.1 200 
+Set-Cookie: JSESSIONID=REDACTED; Path=/; HttpOnly
+Cache-Control: no-store
+Content-Disposition: attachment; filename="c137_1788013023_3867"
+Content-Type: application/octet-stream;charset=UTF-8
+Content-Length: 93
+Date: Sat, 29 Aug 2026 14:17:09 GMT
+
+nothing to see here, Morty.ASIS{do_you_think_rick_sanchez_is_stupid?}ASIS{t0McAT_was_Th3_KEY}
